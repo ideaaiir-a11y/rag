@@ -1,0 +1,89 @@
+{
+  "project": {
+    "name": "RAG System with Ollama",
+    "version": "1.0.0",
+    "description": "سیستم RAG با استفاده از Ollama و Python",
+    "author": "Fellou AI Agent",
+    "license": "MIT"
+  },
+
+  "llm": {
+    "model_name": "llama3.2",
+    "temperature": 0.7,
+    "base_url": "http://localhost:11434",
+    "streaming": false,
+    "alternatives": [
+      "llama3.2:1b",
+      "qwen3:4b",
+      "mistral",
+      "phi3"
+    ]
+  },
+
+  "embedding": {
+    "model_name": "nomic-embed-text",
+    "base_url": "http://localhost:11434",
+    "alternatives": [
+      "mxbai-embed-large",
+      "all-minilm"
+    ]
+  },
+
+  "vectorstore": {
+    "type": "chromadb",
+    "persist_directory": "./data/chroma_db",
+    "collection_name": "rag_documents",
+    "distance_metric": "cosine"
+  },
+
+  "document_processing": {
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "supported_formats": [
+      ".txt",
+      ".pdf",
+      ".docx",
+      ".doc"
+    ],
+    "encoding": "utf-8"
+  },
+
+  "retrieval": {
+    "top_k": 3,
+    "score_threshold": 0.7,
+    "search_type": "similarity"
+  },
+
+  "prompts": {
+    "system_prompt": "تو یک دستیار هوشمند هستی که بر اساس اطلاعات داده شده به سوالات پاسخ می‌دهی.",
+    "language": "persian",
+    "include_sources": true
+  },
+
+  "paths": {
+    "documents_dir": "./documents",
+    "data_dir": "./data",
+    "examples_dir": "./examples",
+    "src_dir": "./src"
+  },
+
+  "ui": {
+    "streamlit": {
+      "enabled": true,
+      "port": 8501,
+      "theme": "light"
+    }
+  },
+
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "./logs/rag_system.log"
+  },
+
+  "performance": {
+    "batch_size": 10,
+    "max_threads": 4,
+    "cache_enabled": true
+  }
+}
